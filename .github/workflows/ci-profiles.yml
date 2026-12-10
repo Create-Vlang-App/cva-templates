@@ -81,7 +81,7 @@ jobs:
         # CVA tracks the latest master of vlang/v — no pinned compiler.
         uses: vlang/setup-v@f39f0937037ba37f04636f065002867f28c51cc8
         with:
-          version: 78869311b51c76ddb4c3d2ed17e8a7733d8d5979
+          version: 7f5b9a3ddedafcfa86a88a4697c12c10e5901168
 
       - name: Cache V modules
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
