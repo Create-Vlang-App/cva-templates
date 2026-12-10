@@ -5,7 +5,7 @@ Minimal [vlang-science/vsl](https://github.com/vlang-science/vsl) app scaffolded
 ## Setup
 
 ```bash
-v install https://github.com/vlang-science/vsl@v0.2.0-beta.4
+v install https://github.com/vlang-science/vsl@v0.2.0-beta.6
 v run .
 v test .
 ```

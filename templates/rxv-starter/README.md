@@ -5,7 +5,7 @@ Minimal [rxv](https://github.com/ulises-jeremias/rxv) reactive starter.
 ## Setup
 
 ```bash
-v install https://github.com/ulises-jeremias/rxv
+v install https://github.com/ulises-jeremias/rxv@v0.1.0
 v run .
 v test .
 ```
