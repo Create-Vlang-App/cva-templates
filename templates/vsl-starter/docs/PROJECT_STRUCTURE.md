@@ -2,9 +2,8 @@
 
 ```text
 .
-├── src/
-│   ├── main.v
-│   └── main_test.v
+├── main.v
+├── main_test.v
 ├── numerics/              # VSL feature module
 │   ├── numerics.v
 │   └── numerics_test.v

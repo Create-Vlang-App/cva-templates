@@ -1,6 +1,6 @@
 # Agent notes
 
-Scientific computing via [vsl](https://github.com/vlang/vsl).
+Scientific computing via [vsl](https://github.com/vlang-science/vsl).
 
 Prefer top-level feature modules (`import numerics` → `numerics/`). Copy `_module_template/` for new features.
 

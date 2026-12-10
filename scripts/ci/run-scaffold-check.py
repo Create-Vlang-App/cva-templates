@@ -159,7 +159,7 @@ def main() -> None:
         fail("scaffold", f"expected project at {project_root}")
 
     assert_non_empty_project(project_root)
-    run("deps", ["v", "install"], cwd=project_root)
+    run("deps", ["v", "install", "-f"], cwd=project_root)
     norm = REPO_ROOT / "scripts" / "ci" / "normalize-vmodules.sh"
     if norm.is_file():
         run("normalize-vmodules", ["bash", str(norm)])

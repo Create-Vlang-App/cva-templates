@@ -60,9 +60,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.vmodules
-          key: vmodules-${{ hashFiles('**/v.mod') }}
-          restore-keys: |
-            vmodules-
+          key: vmodules-v2-${{ hashFiles('templates/*/v.mod') }}
 
       - name: v test all templates
         run: |
@@ -70,9 +68,11 @@ jobs:
           for dir in templates/*/; do
             echo "Testing $dir"
             (
+              export VMODULES="$HOME/.vmodules/$(basename "${dir%/}")"
+              mkdir -p "$VMODULES"
               cd "$dir"
               if grep -E "dependencies: \[[^]]+" v.mod | grep -vq '\[\]'; then
-                v install
+                v install -f
                 bash "${{ github.workspace }}/scripts/ci/normalize-vmodules.sh"
               fi
               v test .

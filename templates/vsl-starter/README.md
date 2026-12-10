@@ -1,11 +1,11 @@
 # vsl-starter
 
-Minimal [vlang/vsl](https://github.com/vlang/vsl) app scaffolded by create-vlang-app.
+Minimal [vlang-science/vsl](https://github.com/vlang-science/vsl) app scaffolded by create-vlang-app.
 
 ## Setup
 
 ```bash
-v install vsl
+v install https://github.com/vlang-science/vsl@v0.2.0-beta.4
 v run .
 v test .
 ```
