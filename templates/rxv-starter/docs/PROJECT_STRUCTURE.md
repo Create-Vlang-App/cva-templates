@@ -2,9 +2,8 @@
 
 ```text
 .
-├── src/                   # entrypoint (module main)
-│   ├── main.v
-│   └── main_test.v
+├── main.v                 # entrypoint (module main)
+├── main_test.v
 ├── pipeline/              # reactive feature module
 │   ├── pipeline.v
 │   └── pipeline_test.v
@@ -19,4 +18,4 @@
 └── docs/
 ```
 
-Entry lives under `src/` (`v.mod` `subdirs`). Feature modules stay at the **project root** so `import pipeline` works without custom `-path`.
+Entry lives at the project root (`main.v`). Feature modules stay at the **project root** so `import pipeline` works without custom `-path`.

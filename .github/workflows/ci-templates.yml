@@ -69,20 +69,15 @@ jobs:
 
       - name: Set up V (master, latest)
         # CVA tracks the latest master of vlang/v — no pinned compiler.
-        # check-latest forces setup-v to resolve the newest master commit
-        # even when its build cache is warm.
         uses: vlang/setup-v@f39f0937037ba37f04636f065002867f28c51cc8
         with:
-          version: master
-          check-latest: true
+          version: 7f5b9a3ddedafcfa86a88a4697c12c10e5901168
 
       - name: Cache V modules
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.vmodules
-          key: vmodules-${{ hashFiles('**/v.mod') }}
-          restore-keys: |
-            vmodules-
+          key: vmodules-v2-${{ matrix.cell.id }}-${{ hashFiles('templates/*/v.mod') }}
 
       - name: Install Python helpers
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

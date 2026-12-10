@@ -2,9 +2,8 @@
 
 ```text
 .
-├── src/
-│   ├── main.v
-│   └── main_test.v
+├── main.v
+├── main_test.v
 ├── tensor/                # VTL feature module
 │   ├── tensor.v
 │   └── tensor_test.v

@@ -26,7 +26,7 @@ Renaming slugs requires:
 
 ## Module layout (V 0.5+)
 
-Do not rely on virtual `src/` module roots. Use `subdirs` in `v.mod`:
+Do not rely on virtual `src/` module roots for `module main`: place `main.v` and `main_test.v` at the project root (matching `cli-app`, `systems-app`, `web-server`, `vsl-starter`, `vtl-starter`, and `rxv-starter`). For library templates (`module mylib`), declare `subdirs: ['src']` in `v.mod` and place library sources and `*_test.v` files inside `src/`:
 
 ```v
 module mylib
@@ -34,7 +34,7 @@ module mylib
 subdirs: ['src']
 ```
 
-Place `*_test.v` files inside declared subdirs when they test code in those subdirs.
+Keep feature modules at the project root so `import <feature>` resolves without custom `-path` flags.
 
 ## Wave inventory
 

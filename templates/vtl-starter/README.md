@@ -1,11 +1,11 @@
 # vtl-starter
 
-Minimal [vlang/vtl](https://github.com/vlang/vtl) app (depends on VSL transitively).
+Minimal [vlang-science/vtl](https://github.com/vlang-science/vtl) app (depends on VSL transitively).
 
 ## Setup
 
 ```bash
-v install vtl
+v install https://github.com/vlang-science/vtl@v0.2.0-beta.4
 v run .
 v test .
 ```

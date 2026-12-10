@@ -61,8 +61,8 @@ Browse templates and extensions on the live site: **[create-awesome-vlang-app.ve
 | [cli-app](./templates/cli-app) | Core | CLI with `cli` + `os` |
 | [systems-app](./templates/systems-app) | Core | Low-level / systems binary |
 | [library-starter](./templates/library-starter) | Core | Publishable V library |
-| [vsl-starter](./templates/vsl-starter) | [vsl](https://github.com/vlang/vsl) | Scientific computing — linear algebra, stats, optimization |
-| [vtl-starter](./templates/vtl-starter) | [vtl](https://github.com/vlang/vtl) | Tensor / ML — n-dimensional arrays, autograd hooks |
+| [vsl-starter](./templates/vsl-starter) | [vsl](https://github.com/vlang-science/vsl) | Scientific computing — linear algebra, stats, optimization |
+| [vtl-starter](./templates/vtl-starter) | [vtl](https://github.com/vlang-science/vtl) | Tensor / ML — n-dimensional arrays, autograd hooks |
 | [rxv-starter](./templates/rxv-starter) | [rxv](https://github.com/ulises-jeremias/rxv) | Reactive — observable pipelines and event streams |
 
 ## Extensions

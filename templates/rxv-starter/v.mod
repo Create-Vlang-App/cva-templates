@@ -4,5 +4,4 @@ Module {
 	version: '0.1.0'
 	license: 'MIT'
 	dependencies: ['https://github.com/ulises-jeremias/rxv']
-	subdirs: ['src']
 }

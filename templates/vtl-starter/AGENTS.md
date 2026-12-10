@@ -1,6 +1,6 @@
 # Agent notes
 
-Tensor workflows via [vtl](https://github.com/vlang/vtl).
+Tensor workflows via [vtl](https://github.com/vlang-science/vtl).
 
 Prefer top-level feature modules (`import tensor` → `tensor/`). Copy `_module_template/` for new features.
 
