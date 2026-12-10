@@ -5,7 +5,7 @@ Minimal [vlang-science/vtl](https://github.com/vlang-science/vtl) app (depends o
 ## Setup
 
 ```bash
-v install https://github.com/vlang-science/vtl@v0.2.0-beta.4
+v install https://github.com/vlang-science/vtl@v0.2.0-beta.6
 v run .
 v test .
 ```
