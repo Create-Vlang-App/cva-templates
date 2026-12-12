@@ -188,6 +188,7 @@ jobs:
           CI: "true"
           CVA_SKIP_GIT: "1"
           PYTHONUTF8: "1"
+          VTEST_NOCACHE: ${{ matrix.os == 'macos-latest' && '1' || '' }}
           CVA_SKIP_V_INSTALL: ${{ matrix.os == 'windows-latest' && '1' || '' }}
           CVA_V_CC: ${{ matrix.os == 'windows-latest' && 'gcc' || '' }}
         run: |

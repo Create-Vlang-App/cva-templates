@@ -167,7 +167,7 @@ def main() -> None:
     if os.environ.get("CVA_SKIP_V_INSTALL") != "1":
         run("deps", ["v", "install", "-f"], cwd=project_root)
     norm = REPO_ROOT / "scripts" / "ci" / "normalize-vmodules.sh"
-    if norm.is_file():
+    if norm.is_file() and os.name != "nt":
         run("normalize-vmodules", ["bash", str(norm)])
     run("fmt", ["v", "fmt", "-verify", "."], cwd=project_root)
     run("vet", ["v", "vet", "."], cwd=project_root)
