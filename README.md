@@ -64,6 +64,7 @@ Browse templates and extensions on the live site: **[create-awesome-vlang-app.ve
 | [vsl-starter](./templates/vsl-starter) | [vsl](https://github.com/vlang-science/vsl) | Scientific computing — linear algebra, stats, optimization |
 | [vtl-starter](./templates/vtl-starter) | [vtl](https://github.com/vlang-science/vtl) | Tensor / ML — n-dimensional arrays, autograd hooks |
 | [rxv-starter](./templates/rxv-starter) | [rxv](https://github.com/ulises-jeremias/rxv) | Reactive — observable pipelines and event streams |
+| [vulpi](./templates/vulpi) | [Vulpi](https://github.com/vulpi-apps/vulpi) | Desktop app starter — headless lifecycle today, native webview when the installable module layout ships |
 
 ## Extensions
 

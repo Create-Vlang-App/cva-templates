@@ -2,22 +2,25 @@
 
 Desktop app starter using [Vulpi](https://github.com/vulpi-apps/vulpi) — web technologies for the interface, native V for logic, system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2), deny-by-default capabilities, and typed IPC.
 
-## Status: pin pending release
+## Status: dependency-free until an installable module layout ships
 
-Vulpi is **not released yet**: there is no stable release, tagged version, or published V package at the time this template was added (upstream `STATUS.md` lists the Create Vlang App template itself as level 1 / next, and the framework release as "Not released"). Therefore:
+Vulpi now publishes releases (v0.1.0 through v0.4.0, Linux CLI tarballs),
+but it does not yet ship an installable root V module layout, so this
+template stays dependency-free on purpose:
 
-- `v.mod` declares the dependency by git URL only, with no `@vX.Y.Z` pin:
+- `v.mod` declares no dependencies:
 
   ```text
-  dependencies: ['https://github.com/vulpi-apps/vulpi']
+  dependencies: []
   ```
 
-- A version pin must be added as soon as Vulpi cuts its first release. Do not invent a tag.
-- `main.v` does **not** import `vulpi.runtime` (or `vulpi.window`, `vulpi.webview`, `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`) yet, because an unpinned git dependency cannot reliably resolve those modules. It mirrors the upstream `vulpi.runtime` lifecycle and the upstream `examples/minimal` headless pattern instead.
+- A pinned dependency must be added only when Vulpi ships an installable
+  module layout. Do not invent a tag or a module path.
+- `main.v` does **not** import `vulpi.runtime` (or `vulpi.window`, `vulpi.webview`, `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`) yet, because there is no installable module to resolve those imports from. It mirrors the upstream `vulpi.runtime` lifecycle and the upstream `examples/minimal` headless pattern instead. Upstream `STATUS.md` rates this template at maturity level 5 (integration tested; the scaffold matrix passes).
 
 ## What you get
 
-- `v.mod` depending on the Vulpi git module (pin pending release, see above)
+- `v.mod` with no dependencies yet (see above)
 - `main.v` — minimal **headless** lifecycle (init → window/webview recorded → run → teardown in reverse order) with an in-memory `HeadlessBackend`; no GUI, window, or webview is launched
 - `main_test.v` — unit tests for the headless lifecycle and teardown order
 - `docs/` — project structure and testing notes
@@ -29,15 +32,11 @@ v run .
 v test .
 ```
 
-No `v install` step is required to run or test this starter today, because `main.v` uses only the V standard library. When a Vulpi release exists, install it with:
+No `v install` step is required to run or test this starter today, because `main.v` uses only the V standard library.
 
-```bash
-v install https://github.com/vulpi-apps/vulpi
-```
+## Next steps once Vulpi ships an installable module layout
 
-## Next steps after a Vulpi release
-
-1. Pin the released version in `v.mod` (for example `https://github.com/vulpi-apps/vulpi@v0.1.0`, using the real released tag).
+1. Pin the released version in `v.mod` using the real released tag and module path from that release.
 2. Replace `HeadlessBackend` in `main.v` with the real `vulpi.runtime` app/backend, keeping the same lifecycle sequence.
 3. Wire `vulpi.window` and the platform webview (`vulpi.webview`) only behind the real backend, never in unit tests.
 4. Declare capabilities explicitly (`vulpi.capabilities` is deny-by-default) and route UI calls through typed IPC (`vulpi.ipc`).
