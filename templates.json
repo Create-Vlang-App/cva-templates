@@ -185,6 +185,18 @@
         "rxv",
         "domain"
       ]
+    },
+    {
+      "name": "vulpi",
+      "description": "Desktop app starter using Vulpi (web UI, native V, system webview)",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=templates/vulpi",
+      "kind": "template",
+      "tags": [
+        "web",
+        "vulpi",
+        "desktop",
+        "webview"
+      ]
     }
   ],
   "addons": [
