@@ -2,11 +2,11 @@
 
 Desktop apps via [Vulpi](https://github.com/vulpi-apps/vulpi): web UI, native V logic, system webview.
 
-- Vulpi is released (v0.6.0) but has no installable root module layout yet: `v.mod` declares no dependencies. Do not invent a tag or module path, and do not add an import of `vulpi.*` until a released layout resolves it; the documented `~/.vmodules/vulpi` link (README.md) is the supported way to import the real modules today.
-- `main.v` is headless by design: it mirrors the `vulpi.runtime` lifecycle (`init` → `running` → `stopped`) through `HeadlessBackend` and must never launch a GUI, window, or webview in tests or CI.
-- Keep the lifecycle sequence in `run_app` in creation order, with teardown in reverse order; `main_test.v` asserts that order.
-- When a Vulpi release lands: pin it in `v.mod`, replace `HeadlessBackend` with the real `vulpi.runtime` backend, declare capabilities explicitly (deny-by-default in `vulpi.capabilities`), and use typed IPC (`vulpi.ipc`) for UI ↔ V calls.
-- Upstream modules this starter will use: `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`, `vulpi.window`, `vulpi.runtime`, `vulpi.webview` (Linux WebKitGTK backend upstream; macOS/Windows return explicit unsupported errors until their backends land).
+- Vulpi is pinned in `v.mod` to the released v0.8.0 root-module layout (`https://github.com/vulpi-apps/vulpi@v0.8.0`); `v install` resolves the real `vulpi.*` modules from that tag. Bump the pin only to a published release tag.
+- `main.v` is headless by design: it drives the real `vulpi.runtime` lifecycle (`init` → `running` → `stopped`) through `runtime.MockBackend` and must never launch a GUI, window, or webview in tests or CI.
+- `main_test.v` asserts the lifecycle: window created on run, destroyed on shutdown, and the `app.title` command dispatch.
+- To open a real window, swap `MockBackend` for a native backend; declare capabilities explicitly (deny-by-default in `vulpi.capabilities`) and use typed IPC (`vulpi.ipc`) for UI ↔ V calls.
+- Upstream modules this starter uses or will use: `vulpi.runtime` (now), plus `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`, `vulpi.window`, `vulpi.webview` (system webview backends: Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2).
 
 ## Verify
 
