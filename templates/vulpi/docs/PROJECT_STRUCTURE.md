@@ -4,7 +4,7 @@
 .
 ├── main.v                 # entrypoint (module main), headless lifecycle
 ├── main_test.v            # lifecycle and teardown-order tests
-├── v.mod                  # module manifest; Vulpi git dependency, pin pending release
+├── v.mod                  # module manifest; no Vulpi dependency until an installable layout ships
 ├── AGENTS.md
 ├── README.md
 └── docs/

@@ -4,7 +4,7 @@ Desktop app starter using [Vulpi](https://github.com/vulpi-apps/vulpi) — web t
 
 ## Status: dependency-free until an installable module layout ships
 
-Vulpi now publishes releases (v0.1.0 through v0.4.0, Linux CLI tarballs),
+Vulpi now publishes releases (v0.1.0 through v0.6.0, Linux CLI tarballs),
 but it does not yet ship an installable root V module layout, so this
 template stays dependency-free on purpose:
 
@@ -16,6 +16,11 @@ template stays dependency-free on purpose:
 
 - A pinned dependency must be added only when Vulpi ships an installable
   module layout. Do not invent a tag or a module path.
+- To import the real `vulpi.*` modules today, link a Vulpi checkout
+  (pinned to a release tag) into `~/.vmodules/vulpi`, as
+  `vulpi-apps/examples` does in its `plugin-bridge` example:
+  `ln -s /path/to/vulpi-apps/vulpi/vulpi ~/.vmodules/vulpi`. That link
+  is a local development setup, not a template dependency.
 - `main.v` does **not** import `vulpi.runtime` (or `vulpi.window`, `vulpi.webview`, `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`) yet, because there is no installable module to resolve those imports from. It mirrors the upstream `vulpi.runtime` lifecycle and the upstream `examples/minimal` headless pattern instead. Upstream `STATUS.md` rates this template at maturity level 5 (integration tested; the scaffold matrix passes).
 
 ## What you get
