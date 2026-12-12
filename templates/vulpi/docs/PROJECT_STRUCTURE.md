@@ -4,7 +4,7 @@
 .
 ├── main.v                 # entrypoint (module main), headless lifecycle
 ├── main_test.v            # lifecycle and teardown-order tests
-├── v.mod                  # module manifest; no Vulpi dependency until an installable layout ships
+├── v.mod                  # module manifest; pins Vulpi v0.8.0
 ├── AGENTS.md
 ├── README.md
 └── docs/
@@ -17,16 +17,16 @@ Entry lives at the project root (`main.v`, `module main`), matching the other ba
 
 ## Headless lifecycle
 
-`run_app` in `main.v` records, in order: `runtime.init`, window creation, webview creation, HTML load, window show, event-loop start/stop, then teardown in reverse order (`webview.destroy`, `window.destroy`, `runtime.shutdown`). No GUI, window, or webview is launched; `HeadlessBackend` only records events. This mirrors upstream Vulpi `examples/minimal` and the `vulpi.runtime` state machine (`init` → `running` → `stopped`, window created/destroyed through a backend).
+`build_app` in `main.v` creates a real `vulpi.runtime` app and registers the `app.title` command. `main` runs it against `runtime.MockBackend`: `run()` creates the (mock) window and moves `init` → `running`; `shutdown()` destroys it and moves to the terminal `stopped` state. No GUI, window, or webview is launched.
 
 ## Where the real Vulpi modules go
 
-Upstream Vulpi (repo `vulpi-apps/vulpi`) has no root `v.mod`; each module under `vulpi/` carries its own `v.mod` (`vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`, `vulpi.runtime`, `vulpi.webview`, `vulpi.window`), plus the `vulpi` CLI under `cmd/vulpi/`. Once a release is pinned in `v.mod`:
+Upstream Vulpi (repo `vulpi-apps/vulpi`) ships a root `v.mod` since v0.8.0; modules live at the repo root (`capabilities`, `ipc`, `platform`, `runtime`, `webview`, `window`, `bundler`, `updater`, `plugins`), plus the `vulpi` CLI under `cmd/vulpi/`. This template pins that release in `v.mod`:
 
-- `vulpi.runtime` replaces `HeadlessBackend` as the lifecycle driver.
-- `vulpi.window` and `vulpi.webview` provide the real window and system webview (Linux WebKitGTK 4.1; macOS/Windows upstream backends are not ready and return unsupported errors).
+- `vulpi.runtime` is the lifecycle driver used by `main.v` today.
+- `vulpi.window` and `vulpi.webview` provide the real window and system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2) when you swap `MockBackend` for a native backend.
 - `vulpi.capabilities` grants native capabilities explicitly (deny-by-default).
 - `vulpi.ipc` carries typed messages between the web UI and V code.
 - `vulpi.platform` abstracts OS differences.
 
-Until then, new features should stay in `main.v` (or a top-level feature module copied from the pattern used by sibling templates) and must remain testable headlessly.
+New features should stay in `main.v` (or a top-level feature module copied from the pattern used by sibling templates) and must remain testable headlessly.

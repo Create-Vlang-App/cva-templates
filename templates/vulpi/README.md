@@ -2,49 +2,44 @@
 
 Desktop app starter using [Vulpi](https://github.com/vulpi-apps/vulpi) — web technologies for the interface, native V for logic, system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2), deny-by-default capabilities, and typed IPC.
 
-## Status: dependency-free until an installable module layout ships
+## Status: pinned to Vulpi v0.8.0
 
-Vulpi now publishes releases (v0.1.0 through v0.6.0, Linux CLI tarballs),
-but it does not yet ship an installable root V module layout, so this
-template stays dependency-free on purpose:
+Vulpi ships an installable root module layout since v0.8.0, so this
+template declares the released framework as a real dependency:
 
-- `v.mod` declares no dependencies:
+```text
+dependencies: ['https://github.com/vulpi-apps/vulpi@v0.8.0']
+```
 
-  ```text
-  dependencies: []
-  ```
-
-- A pinned dependency must be added only when Vulpi ships an installable
-  module layout. Do not invent a tag or a module path.
-- To import the real `vulpi.*` modules today, link a Vulpi checkout
-  (pinned to a release tag) into `~/.vmodules/vulpi`, as
-  `vulpi-apps/examples` does in its `plugin-bridge` example:
-  `ln -s /path/to/vulpi-apps/vulpi/vulpi ~/.vmodules/vulpi`. That link
-  is a local development setup, not a template dependency.
-- `main.v` does **not** import `vulpi.runtime` (or `vulpi.window`, `vulpi.webview`, `vulpi.capabilities`, `vulpi.ipc`, `vulpi.platform`) yet, because there is no installable module to resolve those imports from. It mirrors the upstream `vulpi.runtime` lifecycle and the upstream `examples/minimal` headless pattern instead. Upstream `STATUS.md` rates this template at maturity level 5 (integration tested; the scaffold matrix passes).
+`v install` resolves `vulpi.*` imports from that release tag. To work
+against a local Vulpi checkout instead, link the checkout root into
+`~/.vmodules/vulpi` (`ln -s /path/to/vulpi-apps/vulpi ~/.vmodules/vulpi`);
+with the v0.8.0 layout the link target is the repo root, not a
+`vulpi/` subdirectory.
 
 ## What you get
 
-- `v.mod` with no dependencies yet (see above)
-- `main.v` — minimal **headless** lifecycle (init → window/webview recorded → run → teardown in reverse order) with an in-memory `HeadlessBackend`; no GUI, window, or webview is launched
-- `main_test.v` — unit tests for the headless lifecycle and teardown order
+- `v.mod` pinning Vulpi v0.8.0 (see above)
+- `main.v` — drives the real `vulpi.runtime` lifecycle (init → running → stopped) against `runtime.MockBackend`, an in-memory backend that records window creation/destruction; no GUI is launched. It also registers and dispatches a typed `app.title` command.
+- `main_test.v` — headless unit tests for the lifecycle, window bookkeeping, and command dispatch
 - `docs/` — project structure and testing notes
 
 ## Setup
 
 ```bash
+v install
 v run .
 v test .
 ```
 
-No `v install` step is required to run or test this starter today, because `main.v` uses only the V standard library.
+The first `v install` downloads the pinned Vulpi release into
+`~/.vmodules/vulpi`; after that, builds and tests need no network.
 
-## Next steps once Vulpi ships an installable module layout
+## Next steps
 
-1. Pin the released version in `v.mod` using the real released tag and module path from that release.
-2. Replace `HeadlessBackend` in `main.v` with the real `vulpi.runtime` app/backend, keeping the same lifecycle sequence.
-3. Wire `vulpi.window` and the platform webview (`vulpi.webview`) only behind the real backend, never in unit tests.
-4. Declare capabilities explicitly (`vulpi.capabilities` is deny-by-default) and route UI calls through typed IPC (`vulpi.ipc`).
+1. Replace `runtime.MockBackend` with a native backend (window + platform webview from `vulpi.window` / `vulpi.webview`) to open a real desktop window; keep unit tests on `MockBackend`.
+2. Declare capabilities explicitly (`vulpi.capabilities` is deny-by-default) and route UI calls through typed IPC (`vulpi.ipc`).
+3. Bump the `v.mod` pin when a newer Vulpi release is published.
 
 ## Verify
 
@@ -55,4 +50,4 @@ v test .
 v run .
 ```
 
-Expected `v run .` output ends with `vulpi: completed 10 lifecycle events (headless, no window opened)`.
+Expected `v run .` output ends with `vulpi: stopped title="Vulpi App" windows_created=1 windows_destroyed=1`.
