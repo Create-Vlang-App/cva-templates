@@ -150,11 +150,46 @@ jobs:
         shell: bash
         run: bash scripts/ci/install-cva-cli.sh
 
+      - name: Install Vulpi deps and precompile WebView2 shim (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        env:
+          WEBVIEW2_VERSION: "1.0.4370.26"
+          WEBVIEW2_NUPKG_SHA256: "1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4" # DevSkim: ignore DS173237
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Push-Location templates/vulpi
+          try {
+            & v install -f
+            if ($LASTEXITCODE -ne 0) { throw "v install failed with exit code $LASTEXITCODE" }
+          } finally {
+            Pop-Location
+          }
+          $vulpiWebview = Join-Path $env:USERPROFILE '.vmodules/vulpi/webview'
+          $ver = $env:WEBVIEW2_VERSION
+          $dest = Join-Path $vulpiWebview "thirdparty/webview2/$ver"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          $nupkg = Join-Path $env:RUNNER_TEMP "microsoft.web.webview2.$ver.nupkg"
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$ver/microsoft.web.webview2.$ver.nupkg" -OutFile $nupkg
+          $hash = (Get-FileHash $nupkg -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:WEBVIEW2_NUPKG_SHA256) { throw "WebView2 nupkg SHA-256 mismatch: $hash" }
+          $zip = Join-Path $env:RUNNER_TEMP "webview2.$ver.zip"
+          Copy-Item $nupkg $zip
+          Expand-Archive $zip -DestinationPath $dest -Force
+          $inc = Join-Path $dest 'build/native/include'
+          $cpp = Join-Path $vulpiWebview 'webview_windows_shim.cpp'
+          $obj = Join-Path $vulpiWebview 'webview_windows_shim.o'
+          & g++ -std=c++17 -c $cpp -o $obj -I $inc
+          if ($LASTEXITCODE -ne 0) { throw "g++ shim precompile failed with exit code $LASTEXITCODE" }
+
       - name: Scaffold check (vulpi on ${{ matrix.os }})
         shell: bash
         env:
           CI: "true"
           CVA_SKIP_GIT: "1"
+          PYTHONUTF8: "1"
+          CVA_SKIP_V_INSTALL: ${{ matrix.os == 'windows-latest' && '1' || '' }}
+          CVA_V_CC: ${{ matrix.os == 'windows-latest' && 'gcc' || '' }}
         run: |
           python scripts/ci/run-scaffold-check.py \
             --template-url "file://${{ github.workspace }}?subdir=templates/vulpi" \

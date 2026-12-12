@@ -26,7 +26,7 @@ case "$UNAME_S" in
     ;;
 esac
 
-TAG="${CVA_CLI_RELEASE_TAG:-create-vlang-app@0.2.3}"
+TAG="${CVA_CLI_RELEASE_TAG:-create-vlang-app@0.2.4}"
 ASSET="${CVA_CLI_ASSET:-$DEFAULT_ASSET}"
 DEST="${CVA_CLI_INSTALL_DIR:-${RUNNER_TEMP:-/tmp}/cva-cli-bin}"
 URL="https://github.com/Create-Vlang-App/create-vlang-app/releases/download/${TAG}/${ASSET}"
