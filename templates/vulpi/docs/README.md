@@ -2,7 +2,7 @@
 
 | Doc | Contents |
 |-----|----------|
-| [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | Layout, headless lifecycle, and how the real Vulpi modules replace the headless backend |
-| [TESTING.md](TESTING.md) | `v test` / fmt / vet, headless guarantees, and L0 registry validation |
-
-This template is L0: it ships only `docs/README.md`, `docs/PROJECT_STRUCTURE.md`, and `docs/TESTING.md`. Configuration and deployment docs belong to a later quality uplift, once a Vulpi release is pinned and the real window/webview backend is wired.
+| [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | Layout, `WebviewBackend` host, feature modules, and headless `MockBackend` seam |
+| [CONFIGURATION.md](CONFIGURATION.md) | `v.mod`, `vulpi.config.json` capability manifest, and `VULPI_DEV_URL` |
+| [TESTING.md](TESTING.md) | `v test` / `v fmt` / `v vet`, capability denial tests, and L0/L1 CI |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Native builds (`v -prod`, `vulpi build`, `vulpi bundle`) across Linux, macOS, Windows |

@@ -1,0 +1,34 @@
+{
+  "app_id": "dev.vulpi.app",
+  "version": "0.1.0",
+  "entry": "main.v",
+  "distDir": "frontend",
+  "windows": [
+    {
+      "id": "main",
+      "title": "Vulpi App",
+      "width": 1024,
+      "height": 720,
+      "url": "vulpi://app/index.html",
+      "origins": ["vulpi://app"]
+    }
+  ],
+  "allow": [
+    {
+      "window": "main",
+      "command": "app.greet",
+      "origins": ["vulpi://app"]
+    },
+    {
+      "window": "main",
+      "command": "os.info",
+      "origins": ["vulpi://app"]
+    }
+  ],
+  "remote": {
+    "allow_remote": false,
+    "allow_insecure_http": false,
+    "navigation_allowlist": [],
+    "csp": "default-src 'self' vulpi:; script-src 'self' vulpi:; style-src 'self' vulpi:; img-src 'self' data: vulpi:;"
+  }
+}

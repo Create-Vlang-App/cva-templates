@@ -1,0 +1,10 @@
+{
+  "id": "vulpi-vite",
+  "description": "Vulpi desktop starter + Vite TypeScript + scoped storage/fs + GitHub CI",
+  "templateDir": "vulpi",
+  "addons": [
+    "github-setup",
+    "vulpi-vite-ts",
+    "vulpi-storage-fs"
+  ]
+}

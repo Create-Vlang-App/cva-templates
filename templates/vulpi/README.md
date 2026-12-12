@@ -2,52 +2,38 @@
 
 Desktop app starter using [Vulpi](https://github.com/vulpi-apps/vulpi) — web technologies for the interface, native V for logic, system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2), deny-by-default capabilities, and typed IPC.
 
-## Status: pinned to Vulpi v0.8.0
+## Status: pinned to Vulpi v0.14.0
 
-Vulpi ships an installable root module layout since v0.8.0, so this
-template declares the released framework as a real dependency:
+This template pins the released Vulpi framework in `v.mod`:
 
 ```text
-dependencies: ['https://github.com/vulpi-apps/vulpi@v0.8.0']
+dependencies: ['https://github.com/vulpi-apps/vulpi@v0.14.0']
 ```
 
-`v install` resolves `vulpi.*` imports from that release tag. To work
-against a local Vulpi checkout instead, link the checkout root into
-`~/.vmodules/vulpi` (`ln -s /path/to/vulpi-apps/vulpi ~/.vmodules/vulpi`);
-with the v0.8.0 layout the link target is the repo root, not a
-`vulpi/` subdirectory.
+When scaffolded with `create-vlang-app`, `v.mod` `name` is automatically derived from your project directory name so `vulpi inspect` and `vulpi bundle` name the desktop binary and package after your app.
 
 ## What you get
 
-- `v.mod` pinning Vulpi v0.8.0 (see above)
-- `main.v` — drives the real `vulpi.runtime` lifecycle (init → running → stopped) against `runtime.MockBackend`, an in-memory backend that records window creation/destruction; no GUI is launched. It also registers and dispatches a typed `app.title` command.
-- `main_test.v` — headless unit tests for the lifecycle, window bookkeeping, and command dispatch
-- `docs/` — project structure and testing notes
+- `v.mod` pinning `https://github.com/vulpi-apps/vulpi@v0.14.0`
+- `vulpi.config.json` — deny-by-default window, origin, CSP, and capability manifest
+- `main.v` — native desktop entrypoint using `vulpi.runtime.WebviewBackend` (`vulpi://app/` custom protocol + `VULPI_DEV_URL` HMR support) and `build_app` seam for headless tests
+- `main_test.v` — headless tests on `runtime.MockBackend` asserting lifecycle and deny-by-default capability enforcement
+- `greet/` — top-level feature module with unit tests (`_module_template/` included for new modules)
+- `frontend/` — embedded zero-bundler HTML/CSS/JS UI calling `window.__vulpi__.invoke`
+- `docs/` — M1 documentation (`PROJECT_STRUCTURE.md`, `CONFIGURATION.md`, `TESTING.md`, `DEPLOYMENT.md`)
 
-## Setup
+## Setup & verify
 
 ```bash
 v install
-v run .
-v test .
-```
-
-The first `v install` downloads the pinned Vulpi release into
-`~/.vmodules/vulpi`; after that, builds and tests need no network.
-
-## Next steps
-
-1. Replace `runtime.MockBackend` with a native backend (window + platform webview from `vulpi.window` / `vulpi.webview`) to open a real desktop window; keep unit tests on `MockBackend`.
-2. Declare capabilities explicitly (`vulpi.capabilities` is deny-by-default) and route UI calls through typed IPC (`vulpi.ipc`).
-3. Bump the `v.mod` pin when a newer Vulpi release is published.
-
-## Verify
-
-```bash
 v fmt -verify .
 v vet .
 v test .
 v run .
 ```
 
-Expected `v run .` output ends with `vulpi: stopped title="Vulpi App" windows_created=1 windows_destroyed=1`.
+## Optional addons
+
+- `vulpi-vite-ts` — Vite + TypeScript + `@vulpi-apps/{api,cli,vite-plugin,test}`
+- `vulpi-react`, `vulpi-vue`, `vulpi-svelte` — framework Vite + TypeScript presets
+- `vulpi-storage-fs` — capability-scoped `vulpi.plugins.storage` + `vulpi.plugins.fs` module

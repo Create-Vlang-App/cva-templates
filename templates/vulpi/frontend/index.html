@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vulpi App</title>
+    <link rel="stylesheet" href="vulpi://app/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Create Vlang App × Vulpi</p>
+      <h1>Desktop App Ready</h1>
+      <p class="subtitle">
+        Native V runtime with system webview, typed IPC, and deny-by-default capabilities.
+      </p>
+      <div class="actions">
+        <label class="field">
+          <span>Your name</span>
+          <input id="name-input" type="text" value="Vulpi" />
+        </label>
+        <div class="buttons">
+          <button id="greet-btn" type="button">Greet Backend</button>
+          <button id="os-btn" type="button" class="secondary">Host Info</button>
+        </div>
+      </div>
+      <pre id="output" aria-live="polite">Click a button to invoke a native V command.</pre>
+    </main>
+    <script src="vulpi://app/app.js"></script>
+  </body>
+</html>

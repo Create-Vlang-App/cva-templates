@@ -1,0 +1,9 @@
+{
+  "id": "vulpi-default",
+  "description": "Vulpi desktop starter + GitHub Actions CI + scoped storage/fs",
+  "templateDir": "vulpi",
+  "addons": [
+    "github-setup",
+    "vulpi-storage-fs"
+  ]
+}
