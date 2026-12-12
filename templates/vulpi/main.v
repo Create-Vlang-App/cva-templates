@@ -3,9 +3,11 @@ module main
 // Minimal headless Vulpi lifecycle.
 //
 // This starter intentionally does not launch a GUI, window, or webview,
-// and does not import `vulpi.runtime` yet. Vulpi is not released (see
-// README.md: pin pending release), so there is no tagged git dependency
-// for V to resolve to the `vulpi.*` modules under `~/.vmodules`.
+// and does not import `vulpi.runtime` yet. Vulpi publishes releases
+// (v0.6.0 at the time of writing), but it does not yet ship an
+// installable root module layout, so there is no `v.mod` dependency
+// for V to resolve to the `vulpi.*` modules under `~/.vmodules`
+// (see README.md for the link-based setup that works today).
 // Instead this file mirrors the `vulpi.runtime` lifecycle contract
 // (init -> running -> stopped, via a backend) with an in-memory
 // headless backend, exactly as `examples/minimal` in the Vulpi repo

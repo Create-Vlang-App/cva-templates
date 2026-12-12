@@ -9,7 +9,7 @@ v run .
 
 - `v test .` runs `main_test.v`: title, headless lifecycle event sequence, and reverse-order teardown. Tests never launch a GUI, window, or webview, and need no display, WebKitGTK, or network access.
 - `v run .` prints the recorded lifecycle and ends with `vulpi: completed 10 lifecycle events (headless, no window opened)`.
-- No `v install` is needed before testing: `main.v` imports only the V standard library today. The Vulpi git dependency in `v.mod` is declared for the future pinned release (see README.md, "pin pending release").
+- No `v install` is needed before testing: `main.v` imports only the V standard library today. The template declares no Vulpi dependency until an installable module layout ships (see README.md).
 
 ## Registry validation (from repo root)
 
