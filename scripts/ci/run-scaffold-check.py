@@ -18,6 +18,11 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from registry import REPO_ROOT  # noqa: E402
 
 CLI_BIN = "create-vlang-app"
@@ -159,14 +164,17 @@ def main() -> None:
         fail("scaffold", f"expected project at {project_root}")
 
     assert_non_empty_project(project_root)
-    run("deps", ["v", "install", "-f"], cwd=project_root)
+    if os.environ.get("CVA_SKIP_V_INSTALL") != "1":
+        run("deps", ["v", "install", "-f"], cwd=project_root)
     norm = REPO_ROOT / "scripts" / "ci" / "normalize-vmodules.sh"
-    if norm.is_file():
+    if norm.is_file() and os.name != "nt":
         run("normalize-vmodules", ["bash", str(norm)])
     run("fmt", ["v", "fmt", "-verify", "."], cwd=project_root)
     run("vet", ["v", "vet", "."], cwd=project_root)
     if not args.skip_test:
-        run("test", ["v", "test", "."], cwd=project_root)
+        v_cc = os.environ.get("CVA_V_CC", "").strip()
+        test_cmd = ["v", "-cc", v_cc, "test", "."] if v_cc else ["v", "test", "."]
+        run("test", test_cmd, cwd=project_root)
 
     print("\n✅ scaffold-check passed")
     if not args.keep:

@@ -1,0 +1,31 @@
+{
+  "name": "vulpi-svelte-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "svelte-check --tsconfig ./tsconfig.json && vite build",
+    "type-check": "svelte-check --tsconfig ./tsconfig.json",
+    "vulpi:dev": "vulpi dev",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "npm run type-check && vulpi check",
+    "vulpi:bundle": "vulpi bundle"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0",
+    "svelte": "^5.46.4"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/test": "^0.14.0",
+    "@vulpi-apps/vite-plugin": "^0.14.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3"
+  }
+}

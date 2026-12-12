@@ -65,6 +65,7 @@ M1_QUALITY_ALLOWLIST: frozenset[str] = frozenset({
     "vsl-starter",
     "vtl-starter",
     "rxv-starter",
+    "vulpi",
 })
 
 M1_ROOT_FILES = (

@@ -2,31 +2,26 @@
 
 ```text
 .
-├── main.v                 # entrypoint (module main), headless lifecycle
-├── main_test.v            # lifecycle and teardown-order tests
-├── v.mod                  # module manifest; pins Vulpi v0.8.0
+├── main.v                 # entrypoint: WebviewBackend + build_app seam
+├── main_test.v            # headless MockBackend + capability denial tests
+├── vulpi.config.json      # deny-by-default manifest (windows, allow, CSP)
+├── v.mod                  # module manifest; pins Vulpi v0.14.0
+├── greet/                 # top-level feature module + unit tests
+├── _module_template/      # copy-paste scaffold for new feature modules
+├── frontend/              # embedded HTML/CSS/JS UI served on vulpi://app/
 ├── AGENTS.md
-├── README.md
+├── CONTRIBUTING.md
+├── QUALITY.md
+├── .env.example
 └── docs/
     ├── README.md
     ├── PROJECT_STRUCTURE.md
-    └── TESTING.md
+    ├── CONFIGURATION.md
+    ├── TESTING.md
+    └── DEPLOYMENT.md
 ```
 
-Entry lives at the project root (`main.v`, `module main`), matching the other base templates in this bank.
+## Architecture
 
-## Headless lifecycle
-
-`build_app` in `main.v` creates a real `vulpi.runtime` app and registers the `app.title` command. `main` runs it against `runtime.MockBackend`: `run()` creates the (mock) window and moves `init` → `running`; `shutdown()` destroys it and moves to the terminal `stopped` state. No GUI, window, or webview is launched.
-
-## Where the real Vulpi modules go
-
-Upstream Vulpi (repo `vulpi-apps/vulpi`) ships a root `v.mod` since v0.8.0; modules live at the repo root (`capabilities`, `ipc`, `platform`, `runtime`, `webview`, `window`, `bundler`, `updater`, `plugins`), plus the `vulpi` CLI under `cmd/vulpi/`. This template pins that release in `v.mod`:
-
-- `vulpi.runtime` is the lifecycle driver used by `main.v` today.
-- `vulpi.window` and `vulpi.webview` provide the real window and system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2) when you swap `MockBackend` for a native backend.
-- `vulpi.capabilities` grants native capabilities explicitly (deny-by-default).
-- `vulpi.ipc` carries typed messages between the web UI and V code.
-- `vulpi.platform` abstracts OS differences.
-
-New features should stay in `main.v` (or a top-level feature module copied from the pattern used by sibling templates) and must remain testable headlessly.
+- `main.v` exposes `build_app(backend runtime.Backend, perms capabilities.PermissionSet, origin string)` so `main()` drives a real `vulpi.runtime.WebviewBackend` (native OS webview) while `main_test.v` drives `runtime.MockBackend` headlessly.
+- New V feature modules belong at the project root (copy `_module_template/` to `<feature>/`) and are imported directly by module name.

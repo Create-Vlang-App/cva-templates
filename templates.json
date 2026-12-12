@@ -391,6 +391,104 @@
       "compatibleWith": [
         "vtl-starter"
       ]
+    },
+    {
+      "name": "vulpi-react",
+      "description": "React 19 + Vite + TypeScript frontend preset for Vulpi desktop apps",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=extensions/vulpi-react",
+      "kind": "addon",
+      "tags": [
+        "vulpi",
+        "desktop",
+        "react",
+        "vite",
+        "typescript"
+      ],
+      "compatibleWith": [
+        "vulpi"
+      ],
+      "incompatibleWith": [
+        "vulpi-vite-ts",
+        "vulpi-vue",
+        "vulpi-svelte"
+      ]
+    },
+    {
+      "name": "vulpi-storage-fs",
+      "description": "Capability-scoped vulpi.plugins.storage + vulpi.plugins.fs module for Vulpi apps",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=extensions/vulpi-storage-fs",
+      "kind": "addon",
+      "tags": [
+        "vulpi",
+        "desktop",
+        "storage",
+        "fs"
+      ],
+      "compatibleWith": [
+        "vulpi"
+      ]
+    },
+    {
+      "name": "vulpi-svelte",
+      "description": "Svelte 5 + Vite + TypeScript frontend preset for Vulpi desktop apps",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=extensions/vulpi-svelte",
+      "kind": "addon",
+      "tags": [
+        "vulpi",
+        "desktop",
+        "svelte",
+        "vite",
+        "typescript"
+      ],
+      "compatibleWith": [
+        "vulpi"
+      ],
+      "incompatibleWith": [
+        "vulpi-vite-ts",
+        "vulpi-react",
+        "vulpi-vue"
+      ]
+    },
+    {
+      "name": "vulpi-vite-ts",
+      "description": "Vite + TypeScript frontend (@vulpi-apps/api, cli, vite-plugin) for Vulpi desktop apps",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=extensions/vulpi-vite-ts",
+      "kind": "addon",
+      "tags": [
+        "vulpi",
+        "desktop",
+        "vite",
+        "typescript"
+      ],
+      "compatibleWith": [
+        "vulpi"
+      ],
+      "incompatibleWith": [
+        "vulpi-react",
+        "vulpi-vue",
+        "vulpi-svelte"
+      ]
+    },
+    {
+      "name": "vulpi-vue",
+      "description": "Vue 3 + Vite + TypeScript frontend preset for Vulpi desktop apps",
+      "url": "https://github.com/Create-Vlang-App/cva-templates?subdir=extensions/vulpi-vue",
+      "kind": "addon",
+      "tags": [
+        "vulpi",
+        "desktop",
+        "vue",
+        "vite",
+        "typescript"
+      ],
+      "compatibleWith": [
+        "vulpi"
+      ],
+      "incompatibleWith": [
+        "vulpi-vite-ts",
+        "vulpi-react",
+        "vulpi-svelte"
+      ]
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "name": "vulpi-react-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "type-check": "tsc --noEmit",
+    "vulpi:dev": "vulpi dev",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "npm run type-check && vulpi check",
+    "vulpi:bundle": "vulpi bundle"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/test": "^0.14.0",
+    "@vulpi-apps/vite-plugin": "^0.14.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3"
+  }
+}

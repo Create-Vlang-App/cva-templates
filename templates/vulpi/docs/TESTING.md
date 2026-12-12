@@ -4,17 +4,8 @@
 v fmt -verify .
 v vet .
 v test .
-v run .
 ```
 
-- `v test .` runs `main_test.v`: title, the real `vulpi.runtime` headless lifecycle (window created on run, destroyed on shutdown), and `app.title` command dispatch. Tests never launch a GUI, window, or webview, and need no display or WebKitGTK.
-- `v run .` prints the lifecycle and ends with `vulpi: stopped title="Vulpi App" windows_created=1 windows_destroyed=1`.
-- Run `v install` once first: it downloads the Vulpi release pinned in `v.mod` (v0.8.0) into `~/.vmodules`; after that, tests need no network.
-
-## Registry validation (from repo root)
-
-```bash
-python3 scripts/ci/validate-registry.py
-```
-
-This is the L0 check: it validates `templates.json` against `templates.schema.json` and checks that every registered template has `v.mod`, at least one `*_test.v`, `README.md`, `docs/PROJECT_STRUCTURE.md`, and `docs/TESTING.md` on disk. The script validates the whole registry; it has no per-template scope flag.
+- `v test .` runs `main_test.v` and `greet/greet_test.v` headlessly against `runtime.MockBackend` — no display server is launched during tests.
+- `main_test.v` asserts both granted command dispatch (`app.greet`, `os.info`) and deny-by-default capability rejection when a command is not granted.
+- On Linux, compiling `vulpi.webview` links GTK 3 and WebKitGTK 4.1 (`libgtk-3-dev`, `libwebkit2gtk-4.1-dev`, `pkg-config`).
