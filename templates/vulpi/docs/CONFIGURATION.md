@@ -2,7 +2,7 @@
 
 ## `v.mod`
 
-Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.14.0`). `create-vlang-app` automatically sets `name` from your project directory basename so `vulpi inspect` and `vulpi bundle` reflect your project name.
+Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.15.0`). `create-vlang-app` automatically sets `name` from your project directory basename so `vulpi inspect` and `vulpi bundle` reflect your project name.
 
 ## `vulpi.config.json`
 

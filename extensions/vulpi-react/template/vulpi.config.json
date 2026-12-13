@@ -1,4 +1,5 @@
 {
+  "$schema": "https://vulpi-apps.github.io/schemas/v1/vulpi.config.schema.json",
   "app_id": "dev.vulpi.app",
   "version": "0.1.0",
   "entry": "main.v",
