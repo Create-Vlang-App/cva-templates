@@ -15,8 +15,7 @@ pub fn (app &App) index(mut ctx Context) veb.Result {
 	return ctx.text(health.index_body())
 }
 
-@[path: '/health']
-@[get]
+@['/health',get]
 pub fn (app &App) health(mut ctx Context) veb.Result {
 	return ctx.text(health.ok_body())
 }
