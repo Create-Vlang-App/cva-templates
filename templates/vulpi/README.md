@@ -2,19 +2,19 @@
 
 Desktop app starter using [Vulpi](https://github.com/vulpi-apps/vulpi) — web technologies for the interface, native V for logic, system webview (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2), deny-by-default capabilities, and typed IPC.
 
-## Status: pinned to Vulpi v0.16.10
+## Status: pinned to Vulpi v0.17.0
 
 This template pins the released Vulpi framework in `v.mod`:
 
 ```text
-dependencies: ['https://github.com/vulpi-apps/vulpi@v0.16.10']
+dependencies: ['https://github.com/vulpi-apps/vulpi@v0.17.0']
 ```
 
 When scaffolded with `create-vlang-app`, `v.mod` `name` is automatically derived from your project directory name so `vulpi inspect` and `vulpi bundle` name the desktop binary and package after your app.
 
 ## What you get
 
-- `v.mod` pinning `https://github.com/vulpi-apps/vulpi@v0.16.10`
+- `v.mod` pinning `https://github.com/vulpi-apps/vulpi@v0.17.0`
 - `vulpi.config.json` — deny-by-default window, origin, CSP, and capability manifest
 - `main.v` — native desktop entrypoint using `vulpi.runtime.WebviewBackend` (`vulpi://app/` custom protocol + `VULPI_DEV_URL` HMR support) and `build_app` seam for headless tests
 - `main_test.v` — headless tests on `runtime.MockBackend` asserting lifecycle and deny-by-default capability enforcement
@@ -39,7 +39,7 @@ npx vulpi build --profile release
 
 ## Mobile (Android & iOS — Vulpi `v0.17.0+`)
 
-`vulpi.config.json` includes a starter `mobile` configuration (`bundle_id`, `orientation`, `android`, and `ios`). Once your project targets Vulpi `v0.17.0` (`@vulpi-apps/cli@^0.17.0` and `vulpi@v0.17.0` in `v.mod`), you can build mobile packages and launch the LAN QR dev server:
+`vulpi.config.json` includes a starter `mobile` configuration (`bundle_id`, `orientation`, `android`, and `ios`). With Vulpi `v0.17.0+` (`vulpi@v0.17.0` in `v.mod` and `@vulpi-apps/cli@^0.17.0`), you can build mobile packages and launch the LAN QR dev server:
 
 ```bash
 # Check Android SDK/NDK/JDK or Xcode iOS Simulator readiness
