@@ -10,8 +10,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "type-check": "tsc --noEmit",
+    "vulpi:doctor": "vulpi doctor",
     "vulpi:dev": "vulpi dev",
-    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:build": "npm run build && vulpi build --profile release",
     "vulpi:check": "npm run type-check && vulpi check",
     "vulpi:bundle": "vulpi bundle"
   },
