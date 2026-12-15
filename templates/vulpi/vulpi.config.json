@@ -31,5 +31,18 @@
     "allow_insecure_http": false,
     "navigation_allowlist": [],
     "csp": "default-src 'self' vulpi:; script-src 'self' vulpi:; style-src 'self' vulpi:; img-src 'self' data: vulpi:;"
+  },
+  "mobile": {
+    "bundle_id": "dev.vulpi.app",
+    "orientation": "unspecified",
+    "android": {
+      "min_sdk": 24,
+      "target_sdk": 34,
+      "application_id": "dev.vulpi.app"
+    },
+    "ios": {
+      "deployment_target": "15.0",
+      "bundle_id": "dev.vulpi.app"
+    }
   }
 }

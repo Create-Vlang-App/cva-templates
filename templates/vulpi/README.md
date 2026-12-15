@@ -37,6 +37,25 @@ npx vulpi build --profile release
 - `npx vulpi doctor` and `npx vulpi check` run out of the box without V installed. `doctor` checks whether **V `0.5.3+`** and OS WebView headers (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2) are ready for native `dev` / `build` runs.
 - When paired with a frontend addon (`vulpi-vite-ts`, `vulpi-react`, `vulpi-vue`, `vulpi-svelte`), `@vulpi-apps/cli` is pre-wired in `devDependencies` so `npm install` + `npm run vulpi:doctor` / `npm run vulpi:check` / `npm run vulpi:dev` / `npm run vulpi:build` work out of the box.
 
+## Mobile (Android & iOS — Vulpi `v0.17.0+`)
+
+`vulpi.config.json` includes a starter `mobile` configuration (`bundle_id`, `orientation`, `android`, and `ios`). Once your project targets Vulpi `v0.17.0` (`@vulpi-apps/cli@^0.17.0` and `vulpi@v0.17.0` in `v.mod`), you can build mobile packages and launch the LAN QR dev server:
+
+```bash
+# Check Android SDK/NDK/JDK or Xcode iOS Simulator readiness
+npx vulpi doctor --target android
+npx vulpi doctor --target ios-sim
+
+# Build Android APK, iOS Simulator .app, or unsigned iOS .ipa
+npx vulpi build --target android
+npx vulpi build --target ios-sim
+npx vulpi build --target ios
+
+# Start the mobile LAN dev server with terminal QR code install flow
+npx vulpi dev --target android
+npx vulpi dev --target ios-sim
+```
+
 ## V-native setup & verify (secondary)
 
 ```bash
