@@ -17,14 +17,14 @@
     "vulpi:bundle": "vulpi bundle"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.16.10",
+    "@vulpi-apps/api": "^0.17.0",
     "svelte": "^5.46.4"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
-    "@vulpi-apps/cli": "^0.16.10",
-    "@vulpi-apps/test": "^0.16.10",
-    "@vulpi-apps/vite-plugin": "^0.16.10",
+    "@vulpi-apps/cli": "^0.17.0",
+    "@vulpi-apps/test": "^0.17.0",
+    "@vulpi-apps/vite-plugin": "^0.17.0",
     "svelte-check": "^4.8.0",
     "typescript": "^6.0.3",
     "vite": "^8.1.3"

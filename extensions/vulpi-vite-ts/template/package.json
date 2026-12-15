@@ -17,12 +17,12 @@
     "vulpi:bundle": "vulpi bundle"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.16.10"
+    "@vulpi-apps/api": "^0.17.0"
   },
   "devDependencies": {
-    "@vulpi-apps/cli": "^0.16.10",
-    "@vulpi-apps/test": "^0.16.10",
-    "@vulpi-apps/vite-plugin": "^0.16.10",
+    "@vulpi-apps/cli": "^0.17.0",
+    "@vulpi-apps/test": "^0.17.0",
+    "@vulpi-apps/vite-plugin": "^0.17.0",
     "typescript": "^6.0.3",
     "vite": "^8.1.3"
   }
