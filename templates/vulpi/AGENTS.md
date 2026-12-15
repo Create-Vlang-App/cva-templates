@@ -10,6 +10,11 @@ Desktop apps via [Vulpi](https://github.com/vulpi-apps/vulpi): web UI, native V 
 ## Verify
 
 ```bash
+# Recommended (no global vulpi install required):
+npx @vulpi-apps/cli doctor
+npx @vulpi-apps/cli check
+
+# V-native checks (headless MockBackend tests):
 v fmt -verify .
 v vet .
 v test .

@@ -13,6 +13,11 @@ Enforces deny-by-default permissions (`storage.get`, `storage.set`, `storage.lis
 ## Verify after scaffold
 
 ```bash
+# Check environment & manifest (no global vulpi install required):
+npx @vulpi-apps/cli doctor
+npx @vulpi-apps/cli check
+
+# V-native checks:
 v fmt -verify .
 v vet .
 v test .

@@ -15,4 +15,4 @@ Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.16
 
 ## Environment variables
 
-- `VULPI_DEV_URL`: set automatically by `vulpi dev` (or manually via `.env`) to point the webview at a frontend HMR server instead of embedded `vulpi://app/` assets.
+- `VULPI_DEV_URL`: set automatically by `npx vulpi dev` (or `npm run vulpi:dev` / manually via `.env`) to point the webview at a frontend HMR server instead of embedded `vulpi://app/` assets.

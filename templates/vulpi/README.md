@@ -22,7 +22,22 @@ When scaffolded with `create-vlang-app`, `v.mod` `name` is automatically derived
 - `frontend/` — embedded zero-bundler HTML/CSS/JS UI calling `window.__vulpi__.invoke`
 - `docs/` — M1 documentation (`PROJECT_STRUCTURE.md`, `CONFIGURATION.md`, `TESTING.md`, `DEPLOYMENT.md`)
 
-## Setup & verify
+## Quickstart (`npm` / `npx` — Recommended)
+
+Install the official Vulpi CLI via npm (or run directly with `npx`) — no global `vulpi` binary required:
+
+```bash
+npm install --save-dev @vulpi-apps/cli
+npx vulpi doctor
+npx vulpi check
+npx vulpi dev
+npx vulpi build --profile release
+```
+
+- `npx vulpi doctor` and `npx vulpi check` run out of the box without V installed. `doctor` checks whether **V `0.5.3+`** and OS WebView headers (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2) are ready for native `dev` / `build` runs.
+- When paired with a frontend addon (`vulpi-vite-ts`, `vulpi-react`, `vulpi-vue`, `vulpi-svelte`), `@vulpi-apps/cli` is pre-wired in `devDependencies` so `npm install` + `npm run vulpi:doctor` / `npm run vulpi:check` / `npm run vulpi:dev` / `npm run vulpi:build` work out of the box.
+
+## V-native setup & verify (secondary)
 
 ```bash
 v install
@@ -31,6 +46,8 @@ v vet .
 v test .
 v run .
 ```
+
+Other CLI install channels: Homebrew (`brew tap vulpi-apps/tap && brew install vulpi`) and Arch Linux AUR (`yay -S vulpi-bin`).
 
 ## Optional addons
 
