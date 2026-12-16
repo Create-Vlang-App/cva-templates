@@ -23,7 +23,7 @@ npm run vulpi:bundle
 - **Linux:** Requires `libgtk-3-dev`, `libwebkit2gtk-4.1-dev`, and `pkg-config`; bundles `.desktop`, `.deb`, `.AppImage`, `.rpm`, or `.tar.gz`.
 - **macOS:** Uses system `WKWebView`; bundles `.app`, `.dmg`, or `.pkg`.
 - **Windows:** Uses `WebView2` (`WebView2Loader.dll`); bundles `.exe`, NSIS, or WiX `.msi`.
-- **Android & iOS (`v0.17.0+`):** Build debug APKs with `npx vulpi build --target android` (Android SDK/NDK + JDK 17), iOS Simulator `.app` / unsigned `.ipa` with `npx vulpi build --target ios-sim|ios` (macOS + Xcode), or serve live rebuilds over LAN with terminal QR code install via `npx vulpi dev --target android|ios-sim`.
+- **Android & iOS (`v0.18.0+`):** Build debug APKs with `npx vulpi build --target android` (Android SDK/NDK + JDK 17), iOS Simulator `.app` / unsigned `.ipa` with `npx vulpi build --target ios-sim|ios` (macOS + Xcode), or serve live rebuilds over LAN with terminal QR code install via `npx vulpi dev --target android|ios-sim`.
 
 ## Native V release binary (secondary)
 
