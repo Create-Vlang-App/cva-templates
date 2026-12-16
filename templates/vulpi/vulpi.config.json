@@ -35,6 +35,13 @@
   "mobile": {
     "bundle_id": "dev.vulpi.app",
     "orientation": "unspecified",
+    "status_bar": {
+      "style": "light",
+      "background": "#0f172a",
+      "overlay": true,
+      "visible": true
+    },
+    "url_schemes": ["vulpiapp"],
     "android": {
       "min_sdk": 24,
       "target_sdk": 34,

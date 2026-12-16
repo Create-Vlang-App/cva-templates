@@ -5,7 +5,7 @@
 ├── main.v                 # entrypoint: WebviewBackend + build_app seam
 ├── main_test.v            # headless MockBackend + capability denial tests
 ├── vulpi.config.json      # deny-by-default manifest (windows, allow, CSP)
-├── v.mod                  # module manifest; pins Vulpi v0.17.0
+├── v.mod                  # module manifest; pins Vulpi v0.18.0
 ├── greet/                 # top-level feature module + unit tests
 ├── _module_template/      # copy-paste scaffold for new feature modules
 ├── frontend/              # embedded HTML/CSS/JS UI served on vulpi://app/
