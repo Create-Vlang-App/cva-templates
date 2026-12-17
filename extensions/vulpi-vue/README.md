@@ -1,6 +1,6 @@
 # vulpi-vue
 
-Adds a Vue 3 + Vite + TypeScript frontend (`@vulpi-apps/{api,cli,vite-plugin,test}@^0.18.0`) onto the `vulpi` base template.
+Adds a Vue 3 + Vite + TypeScript frontend (`@vulpi-apps/{api,cli,vite-plugin,test}@^0.19.0`) onto the `vulpi` base template.
 
 ## Usage
 

@@ -1,4 +1,4 @@
 Module {
-	dependencies: ['https://github.com/vulpi-apps/vulpi@v0.18.0']
+	dependencies: ['https://github.com/vulpi-apps/vulpi@v0.19.0']
 	capabilities: ['storage.get', 'storage.set', 'storage.list', 'fs.read', 'fs.write']
 }

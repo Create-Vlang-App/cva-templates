@@ -1,6 +1,6 @@
 # vulpi-react
 
-Adds a React 19 + Vite + TypeScript frontend (`@vulpi-apps/{api,cli,vite-plugin,test}@^0.18.0`) onto the `vulpi` base template.
+Adds a React 19 + Vite + TypeScript frontend (`@vulpi-apps/{api,cli,vite-plugin,test}@^0.19.0`) onto the `vulpi` base template.
 
 ## Usage
 
