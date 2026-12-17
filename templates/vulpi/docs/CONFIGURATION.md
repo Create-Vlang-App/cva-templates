@@ -2,7 +2,7 @@
 
 ## `v.mod`
 
-Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.18.0`). `create-vlang-app` automatically sets `name` from your project directory basename so `vulpi inspect` and `vulpi bundle` reflect your project name.
+Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.19.0`). `create-vlang-app` automatically sets `name` from your project directory basename so `vulpi inspect` and `vulpi bundle` reflect your project name.
 
 ## `vulpi.config.json`
 
@@ -12,7 +12,7 @@ Dependencies are declared in `v.mod` (`https://github.com/vulpi-apps/vulpi@v0.18
 - `windows[]` (`id`, `title`, `width`, `height`, `url`, `origins`)
 - `allow[]` (explicit per-window, per-origin IPC command grants; everything else is denied by default)
 - `remote` (`allow_remote: false`, strict `csp`)
-- `mobile` (`bundle_id`, `orientation`, `status_bar`, `url_schemes`, `permissions`, `android: { min_sdk, target_sdk, application_id }`, `ios: { deployment_target, bundle_id }`) for Android & iOS builds (`v0.18.0+`)
+- `mobile` (`bundle_id`, `orientation`, `status_bar`, `url_schemes`, `permissions`, `android: { min_sdk, target_sdk, application_id }`, `ios: { deployment_target, bundle_id }`) and `bundle.resource_dirs` (`v0.19.0+`)
 
 ## Environment variables
 
